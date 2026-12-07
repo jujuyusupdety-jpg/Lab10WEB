@@ -1,8 +1,13 @@
 <?php
+
+// Memastikan pengguna sudah login
+Auth::requireLogin();
+
 require_once __DIR__ . '/../../class/database.php';
 
 $db = new Database();
 $categories = $db->getCategories();
+
 ?>
 
 <h2>Daftar Kategori</h2>
@@ -12,6 +17,7 @@ $categories = $db->getCategories();
 </p>
 
 <table border="1" cellpadding="8" cellspacing="0">
+
     <tr>
         <th>No</th>
         <th>Nama Kategori</th>
@@ -20,13 +26,12 @@ $categories = $db->getCategories();
 
     <?php if (!empty($categories)): ?>
 
-        <?php $no = 1;
-        foreach ($categories as $category): ?>
+        <?php $no = 1; ?>
+
+        <?php foreach ($categories as $category): ?>
 
             <tr>
-                <td>
-                    <?= $no++ ?>
-                </td>
+                <td><?= $no++ ?></td>
 
                 <td>
                     <?= htmlspecialchars($category['nama']) ?>

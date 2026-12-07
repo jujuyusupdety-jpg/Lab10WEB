@@ -1,8 +1,13 @@
 <?php
+
+// Memastikan pengguna sudah login
+Auth::requireRole('admin');
+
 require_once __DIR__ . '/../../class/database.php';
 
 $db = new Database();
 $users = $db->getUsers();
+
 ?>
 
 <h2>Daftar User</h2>
@@ -22,6 +27,7 @@ $users = $db->getUsers();
 
     <?php if (!empty($users)): ?>
         <?php $no = 1; ?>
+
         <?php foreach ($users as $user): ?>
             <tr>
                 <td><?= $no++ ?></td>
@@ -30,11 +36,15 @@ $users = $db->getUsers();
                 <td><?= htmlspecialchars($user['umur']) ?></td>
                 <td>
                     <a href="<?= BASE_URL ?>user/ubah?id=<?= $user['id'] ?>">Ubah</a> |
+
                     <a href="<?= BASE_URL ?>user/hapus?id=<?= $user['id'] ?>"
-                        onclick="return confirm('Yakin ingin menghapus user ini?')">Hapus</a>
+                        onclick="return confirm('Yakin ingin menghapus user ini?')">
+                        Hapus
+                    </a>
                 </td>
             </tr>
         <?php endforeach; ?>
+
     <?php else: ?>
         <tr>
             <td colspan="5">Belum ada data user.</td>

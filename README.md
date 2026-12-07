@@ -760,3 +760,125 @@ Menampilkan hasil ketika seluruh field telah diisi dengan benar.
 Dokumentasi screenshot digunakan untuk menunjukkan proses pengerjaan praktikum secara bertahap, mulai dari penulisan kode, konfigurasi database, pengujian CRUD, pembuatan form, modularisasi, routing, hingga debugging.
 
 Dokumentasi ini menjadi bukti bahwa praktikum telah dilakukan dan hasil program telah diuji sesuai dengan materi yang dipelajari.
+
+# Praktikum 11
+
+# 14. Pengembangan Aplikasi – Autentikasi dan Hak Akses
+
+## A. Sistem Register
+
+Fitur Register digunakan untuk membuat akun pengguna baru.
+
+Pada proses pendaftaran, pengguna mengisi:
+
+- Nama
+- Email
+- Password
+- Konfirmasi Password
+
+Password disimpan menggunakan fungsi `password_hash()` agar tidak disimpan dalam bentuk teks biasa.
+
+## B. Sistem Login
+
+Fitur Login digunakan untuk masuk ke dalam aplikasi menggunakan email dan password yang telah didaftarkan.
+
+Proses login menggunakan:
+
+- `findUserByEmail()` untuk mencari akun berdasarkan email.
+- `password_verify()` untuk memeriksa password.
+- Session untuk menyimpan informasi pengguna yang sedang login.
+
+Jika login berhasil, pengguna diarahkan menuju Dashboard.
+
+## C. Sistem Logout
+
+Fitur Logout digunakan untuk mengakhiri sesi pengguna.
+
+Proses logout dilakukan dengan menghapus data session dan mengarahkan pengguna kembali ke halaman Login.
+
+## D. Dashboard
+
+Dashboard merupakan halaman utama setelah pengguna berhasil login.
+
+Informasi yang ditampilkan meliputi:
+
+- Nama pengguna.
+- Email pengguna.
+- Role atau hak akses pengguna.
+
+## E. Hak Akses Admin dan User
+
+Aplikasi menerapkan pembagian hak akses berdasarkan role.
+
+| Role  | Hak Akses                                                   |
+| ----- | ----------------------------------------------------------- |
+| Admin | Mengakses Dashboard, Artikel, Kategori, dan Manajemen User. |
+| User  | Mengakses Dashboard, Artikel, dan Kategori.                 |
+
+Pembatasan hak akses dilakukan menggunakan method:
+
+- `Auth::check()`
+- `Auth::user()`
+- `Auth::requireLogin()`
+- `Auth::requireRole()`
+
+Pengguna yang belum login akan diarahkan ke halaman Login. Pengguna dengan role User tidak dapat mengakses halaman khusus Admin.
+
+## F. Tampilan Aplikasi
+
+Tampilan aplikasi dikembangkan menggunakan HTML dan CSS dengan desain dashboard modern.
+
+Bagian tampilan meliputi:
+
+- Header aplikasi.
+- Sidebar navigasi.
+- Area konten utama.
+- Footer aplikasi.
+
+Desain menggunakan kombinasi warna biru dan putih agar tampilan lebih rapi, nyaman dilihat, dan mudah digunakan.
+
+## G. Keamanan Aplikasi
+
+Beberapa penerapan keamanan yang digunakan:
+
+1. Password disimpan menggunakan `password_hash()`.
+2. Password diperiksa menggunakan `password_verify()`.
+3. Session digunakan untuk mengelola status login.
+4. `session_regenerate_id(true)` digunakan setelah login berhasil.
+5. Hak akses diperiksa menggunakan method Auth.
+6. Penggunaan `htmlspecialchars()` untuk membantu mencegah output HTML yang tidak aman.
+
+## H. Hasil Pengujian
+
+Pengujian dilakukan dengan beberapa kondisi:
+
+1. Mendaftarkan akun pengguna baru.
+2. Login menggunakan akun yang telah terdaftar.
+3. Mengakses Dashboard setelah login.
+4. Melakukan Logout.
+5. Mengakses halaman tanpa login.
+6. Menguji akses halaman User menggunakan role Admin.
+7. Menguji pembatasan akses menggunakan role User.
+
+Hasil pengujian menunjukkan bahwa sistem autentikasi dan pembagian hak akses dapat berjalan sesuai dengan role pengguna.
+
+---
+
+## Dokumentasi
+
+![alt text](ss/prak11.1.png)
+![alt text](ss/prak11.login.png)
+![alt text](ss/prak11.register.png)
+![alt text](ss/prak11.register2.png)
+![alt text](ss/prak11.masuk.png)
+![alt text](ss/prak11.admnbsmngbh.png)
+![alt text](ss/prak11.nvgsiAdmin.png)
+
+## Sebagai user
+
+![alt text](ss/prak11.user.png)
+![alt text](ss/prak11.nvgsiUser.png)
+
+## Kesimpulan Pengembangan
+
+Pengembangan aplikasi berhasil menambahkan sistem autentikasi, dashboard, pengelolaan session, serta pembagian hak akses Admin dan User. Dengan penambahan fitur tersebut, aplikasi modular PHP menjadi lebih lengkap dan memiliki pengelolaan akses pengguna yang lebih terstruktur.

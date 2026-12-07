@@ -1,5 +1,8 @@
 <?php
 
+// Memastikan pengguna sudah login
+Auth::requireLogin();
+
 echo "<h2>Tambah Artikel</h2>";
 
 if (isset($_POST['submit'])) {

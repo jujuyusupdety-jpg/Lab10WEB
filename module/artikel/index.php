@@ -1,5 +1,8 @@
 <?php
 
+// Memastikan pengguna sudah login
+Auth::requireLogin();
+
 echo "<h2>Daftar Artikel</h2>";
 
 echo "<p>Halaman ini menampilkan daftar artikel.</p>";

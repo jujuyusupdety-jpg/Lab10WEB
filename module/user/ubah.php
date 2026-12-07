@@ -1,4 +1,8 @@
 <?php
+
+// Memastikan pengguna sudah login
+Auth::requireRole('admin');
+
 require_once __DIR__ . '/../../class/Form.php';
 require_once __DIR__ . '/../../class/database.php';
 
@@ -14,16 +18,26 @@ if (!$user) {
 }
 
 if (isset($_POST['submit'])) {
-    $nama = $_POST['nama'];
-    $email = $_POST['email'];
-    $umur = $_POST['umur'];
 
-    $hasil = $db->updateUser($id, $nama, $email, $umur);
+    $nama = trim($_POST['nama'] ?? '');
+    $email = trim($_POST['email'] ?? '');
+    $umur = $_POST['umur'] ?? '';
 
-    if ($hasil) {
-        echo "<p>Data user berhasil diubah!</p>";
-        echo '<a href="' . BASE_URL . 'user">Kembali ke daftar user</a>';
-        exit;
+    if ($nama === '' || $email === '' || $umur === '') {
+        echo "<p style='color:red;'>Semua kolom wajib diisi!</p>";
+    } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        echo "<p style='color:red;'>Format email tidak valid!</p>";
+    } else {
+
+        $hasil = $db->updateUser($id, $nama, $email, $umur);
+
+        if ($hasil) {
+            echo "<p style='color:green;'>Data user berhasil diubah!</p>";
+            echo '<a href="' . BASE_URL . 'user">Kembali ke daftar user</a>';
+            exit;
+        } else {
+            echo "<p style='color:red;'>Data user gagal diubah!</p>";
+        }
     }
 }
 
@@ -31,6 +45,7 @@ $form = new Form();
 $form->addField("nama", "Nama", "text", $user['nama']);
 $form->addField("email", "Email", "email", $user['email']);
 $form->addField("umur", "Umur", "number", $user['umur']);
+
 ?>
 
 <h2>Ubah User</h2>
