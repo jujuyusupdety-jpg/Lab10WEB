@@ -882,3 +882,368 @@ Hasil pengujian menunjukkan bahwa sistem autentikasi dan pembagian hak akses dap
 ## Kesimpulan Pengembangan
 
 Pengembangan aplikasi berhasil menambahkan sistem autentikasi, dashboard, pengelolaan session, serta pembagian hak akses Admin dan User. Dengan penambahan fitur tersebut, aplikasi modular PHP menjadi lebih lengkap dan memiliki pengelolaan akses pengguna yang lebih terstruktur.
+
+# README – Praktikum Modul 12
+
+## Integrasi API REST, JSON, Fetch, dan AJAX
+
+### Identitas Mahasiswa
+
+- **Nama:** Deti Kurnia
+- **NIM:** 312510283
+- **Mata Kuliah:** Praktikum Pemrograman Web
+- **Modul:** 12 – Integrasi API REST, JSON, Fetch, dan AJAX
+
+---
+
+## 1. Deskripsi Praktikum
+
+Praktikum Modul 12 membahas penerapan REST API menggunakan PHP, JSON, Fetch API, dan AJAX pada project PHP OOP yang telah dibuat pada praktikum sebelumnya.
+
+Pada praktikum ini, aplikasi dikembangkan agar dapat mengambil, menambahkan, mengubah, dan menghapus data artikel melalui API tanpa harus memuat ulang halaman.
+
+API menggunakan database MySQL dengan koneksi PDO.
+
+## 2. Tujuan Praktikum
+
+1. Memahami konsep REST API.
+2. Memahami pertukaran data menggunakan format JSON.
+3. Mengimplementasikan HTTP method GET, POST, PUT, dan DELETE.
+4. Menggunakan Fetch API untuk berkomunikasi dengan server.
+5. Mengimplementasikan AJAX tanpa reload halaman.
+6. Menerapkan validasi data dan autentikasi pengguna.
+7. Menguji API menggunakan browser dan Developer Tools.
+
+## 3. Teknologi yang Digunakan
+
+- PHP 8.3
+- MySQL
+- phpMyAdmin
+- XAMPP
+- PDO (PHP Data Objects)
+- JavaScript
+- Fetch API
+- JSON
+- HTML
+
+## 4. Struktur File
+
+File dan folder yang digunakan dalam praktikum ini:
+
+```text
+lab10_php_oop/
+│
+├── api/
+│   └── artikel.php
+│
+├── assets/
+│   └── js/
+│       └── artikel-api.js
+│
+├── class/
+│   ├── Auth.php
+│   └── database.php
+│
+├── module/
+│   └── artikel/
+│       └── api-demo.php
+│
+├── config.php
+├── index.php
+└── README.md
+```
+
+## 5. Implementasi Praktikum
+
+### A. Membuat API Artikel
+
+File: `api/artikel.php`
+
+File ini berfungsi sebagai endpoint REST API untuk mengelola data artikel.
+
+API menggunakan beberapa HTTP method:
+
+| Method | Fungsi                           |
+| ------ | -------------------------------- |
+| GET    | Mengambil seluruh data artikel   |
+| POST   | Menambahkan artikel baru         |
+| PUT    | Mengubah artikel berdasarkan ID  |
+| DELETE | Menghapus artikel berdasarkan ID |
+
+Data yang dikirim dan diterima menggunakan format JSON.
+
+### B. Implementasi GET
+
+GET digunakan untuk mengambil data artikel dari database.
+
+Proses:
+
+1. API menerima permintaan GET.
+2. Mengambil data menggunakan fungsi `getArticles()`.
+3. Mengubah hasil query menjadi JSON.
+4. Mengirimkan respons dengan HTTP status 200.
+
+Contoh respons:
+
+```json
+{
+  "success": true,
+  "message": "Data artikel berhasil diambil",
+  "data": []
+}
+```
+
+### C. Implementasi POST
+
+POST digunakan untuk menambahkan artikel baru.
+
+Data yang dikirim meliputi:
+
+- Judul
+- Kategori
+- Status
+- Tag
+- Isi artikel
+
+Sebelum disimpan, API melakukan validasi data dan memeriksa autentikasi serta role admin.
+
+Jika berhasil, API mengirimkan HTTP status 201.
+
+### D. Implementasi PUT
+
+PUT digunakan untuk memperbarui data artikel berdasarkan ID.
+
+Data artikel yang diperbarui meliputi judul, kategori, status, tag, dan isi artikel.
+
+API memeriksa ID artikel, memvalidasi data, serta memastikan pengguna memiliki hak akses admin.
+
+Jika berhasil, API mengirimkan HTTP status 200.
+
+### E. Implementasi DELETE
+
+DELETE digunakan untuk menghapus artikel berdasarkan ID.
+
+API memeriksa autentikasi, hak akses admin, dan validitas ID artikel sebelum melakukan penghapusan melalui fungsi `deleteArticle()`.
+
+Jika berhasil, API mengirimkan HTTP status 200.
+
+### F. Implementasi Fetch API dan AJAX
+
+File: `assets/js/artikel-api.js`
+
+JavaScript menggunakan Fetch API untuk berkomunikasi dengan endpoint `api/artikel.php`.
+
+Fungsi yang diterapkan:
+
+- `loadArtikel()` untuk mengambil dan menampilkan data artikel.
+- Event listener form untuk mengirim data artikel menggunakan POST.
+- Menampilkan pesan berhasil atau gagal.
+- Memperbarui daftar artikel setelah artikel berhasil ditambahkan tanpa reload halaman.
+
+### G. Halaman API Demo
+
+File: `module/artikel/api-demo.php`
+
+Halaman ini digunakan untuk:
+
+- Menampilkan daftar artikel dari API.
+- Menyediakan form tambah artikel.
+- Menampilkan pesan hasil proses.
+- Memanggil file JavaScript `artikel-api.js`.
+
+Halaman dapat diakses melalui:
+
+```text
+http://localhost/lab10_php_oop/artikel/api-demo
+```
+
+## 6. Pengujian API
+
+Pengujian dilakukan menggunakan Google Chrome Developer Tools pada tab Console.
+
+Hasil pengujian:
+
+| No. | Skenario Pengujian                                               | HTTP Status | Hasil          |
+| --- | ---------------------------------------------------------------- | ----------: | -------------- |
+| 1   | GET mengambil data artikel                                       |         200 | Berhasil       |
+| 2   | POST menambahkan artikel                                         |         201 | Berhasil       |
+| 3   | POST dengan data tidak lengkap                                   |         400 | Berhasil diuji |
+| 4   | POST tanpa login                                                 |         401 | Berhasil diuji |
+| 5   | PUT mengubah artikel                                             |         200 | Berhasil       |
+| 6   | DELETE menghapus artikel                                         |         200 | Berhasil       |
+| 7   | Menggunakan method tidak didukung (PUT sebelum implementasi PUT) |         405 | Berhasil diuji |
+
+### Hasil Pengujian POST
+
+Artikel berhasil ditambahkan ke database dengan data percobaan:
+
+- Judul: `bljr pemprogram web`
+- Kategori: `pendidikan`
+- Status: `publish`
+- Tag: `php,oop`
+
+Artikel berhasil ditampilkan pada halaman API Demo tanpa memuat ulang halaman.
+
+### Hasil Pengujian PUT
+
+Artikel dengan ID 2 berhasil diperbarui.
+
+Respons:
+
+```json
+{
+  "success": true,
+  "message": "Artikel berhasil diubah"
+}
+```
+
+### Hasil Pengujian DELETE
+
+Artikel dengan ID 2 berhasil dihapus dari database.
+
+Respons:
+
+```json
+{
+  "success": true,
+  "message": "Artikel berhasil dihapus"
+}
+```
+
+## 7. Database
+
+Database yang digunakan adalah:
+
+```text
+latihan_oop
+```
+
+Tabel yang digunakan:
+
+```text
+artikel
+```
+
+Kolom tabel artikel:
+
+| Nama Kolom | Tipe Data    |
+| ---------- | ------------ |
+| id         | int(11)      |
+| judul      | varchar(255) |
+| kategori   | varchar(100) |
+| status     | varchar(50)  |
+| tag        | varchar(255) |
+| isi        | text         |
+| created_at | timestamp    |
+
+Pengelolaan database dilakukan menggunakan PDO dengan prepared statement untuk menjalankan query.
+
+## 8. Keamanan API
+
+Beberapa mekanisme keamanan yang diterapkan:
+
+1. Memeriksa status login pengguna untuk operasi POST, PUT, dan DELETE.
+2. Memastikan hanya pengguna dengan role `admin` yang dapat mengelola artikel melalui API.
+3. Melakukan validasi data sebelum diproses.
+4. Menggunakan prepared statement untuk query database.
+5. Menggunakan HTTP status code sesuai kondisi permintaan.
+6. Mengirimkan respons JSON ketika terjadi kesalahan.
+
+## 9.Dokumentasi
+
+![alt text](ss/prak12.1.png)
+![alt text](ss/prak12.2.png)
+![alt text](ss/prak12.3.png)
+![alt text](ss/prak12.4.png)
+
+## 10. Pertanyaan Pemahaman dan Jawaban
+
+### 1. Apa perbedaan API dan REST API?
+
+API (Application Programming Interface) adalah antarmuka yang memungkinkan dua aplikasi atau sistem saling berkomunikasi.
+
+REST API adalah salah satu jenis API yang menggunakan prinsip REST dan HTTP method untuk mengakses serta mengelola resource.
+
+### 2. Apa fungsi endpoint?
+
+Endpoint adalah alamat URL yang digunakan client untuk mengakses resource atau layanan pada server.
+
+Contoh:
+
+```text
+http://localhost/lab10_php_oop/api/artikel.php
+```
+
+### 3. Jelaskan perbedaan GET, POST, PUT/PATCH, dan DELETE.
+
+- GET: Mengambil atau membaca data.
+- POST: Menambahkan data baru.
+- PUT: Memperbarui seluruh data suatu resource.
+- PATCH: Memperbarui sebagian data suatu resource.
+- DELETE: Menghapus data.
+
+### 4. Mengapa API sering menggunakan JSON?
+
+Karena JSON memiliki format sederhana, ringan, mudah dibaca, dan dapat diproses oleh berbagai bahasa pemrograman. JSON juga cocok digunakan untuk pertukaran data antara frontend dan backend.
+
+### 5. Apa perbedaan request body JSON dengan form-urlencoded?
+
+JSON mengirimkan data dalam format pasangan key dan value yang disusun sebagai objek JSON.
+
+Sementara itu, form-urlencoded mengirimkan data dalam format teks seperti:
+
+```text
+judul=Belajar+PHP&isi=Artikel+Percobaan
+```
+
+JSON biasanya menggunakan header `Content-Type: application/json`, sedangkan form-urlencoded menggunakan `application/x-www-form-urlencoded`.
+
+### 6. Mengapa response.ok perlu diperiksa sebelum memproses Fetch?
+
+Karena `response.ok` digunakan untuk mengetahui apakah respons HTTP berhasil, yaitu memiliki status dalam rentang 200–299.
+
+Dengan memeriksanya, aplikasi dapat menangani respons gagal seperti 400, 401, atau 500 dengan benar.
+
+### 7. Apa fungsi JSON.stringify() dan response.json()?
+
+- `JSON.stringify()` mengubah objek JavaScript menjadi teks JSON agar dapat dikirim ke server.
+- `response.json()` membaca dan mengubah respons JSON dari server menjadi objek JavaScript.
+
+### 8. Mengapa POST harus divalidasi di server?
+
+Karena data yang dikirim dari browser dapat dimanipulasi oleh pengguna. Validasi server memastikan data yang diterima sesuai aturan sebelum disimpan ke database.
+
+### 9. Mengapa API berbasis session cookie perlu mempertimbangkan CSRF?
+
+Karena browser dapat mengirimkan cookie session secara otomatis ketika melakukan request ke server. Hal ini dapat dimanfaatkan pihak lain untuk mengirimkan request tanpa sepengetahuan pengguna.
+
+Perlindungan CSRF diperlukan agar server dapat memastikan request perubahan data benar-benar berasal dari pengguna atau aplikasi yang sah.
+
+### 10. Apa perbedaan status 401, 403, 404, dan 500?
+
+- 401 Unauthorized: Pengguna belum login atau belum terautentikasi.
+- 403 Forbidden: Pengguna sudah terautentikasi tetapi tidak memiliki izin mengakses resource.
+- 404 Not Found: Resource atau data yang diminta tidak ditemukan.
+- 500 Internal Server Error: Terjadi kesalahan pada server.
+
+---
+
+## 10. Kesimpulan
+
+Berdasarkan praktikum Modul 12, REST API berhasil diimplementasikan pada project PHP OOP menggunakan PHP, MySQL, PDO, JSON, Fetch API, dan AJAX.
+
+Fitur GET, POST, PUT, dan DELETE telah berhasil diuji. Data artikel dapat diambil, ditambahkan, diperbarui, dan dihapus melalui API.
+
+Penggunaan Fetch API memungkinkan komunikasi antara JavaScript dan server tanpa harus melakukan reload halaman.
+
+Dengan demikian, tujuan praktikum untuk memahami integrasi REST API, JSON, Fetch, dan AJAX telah berhasil diterapkan pada aplikasi.
+
+## 11. Kesimpulan
+
+Berdasarkan praktikum Modul 12, REST API berhasil diimplementasikan pada project PHP OOP menggunakan PHP, MySQL, PDO, JSON, Fetch API, dan AJAX.
+
+Fitur GET, POST, PUT, dan DELETE telah berhasil diuji. Data artikel dapat diambil, ditambahkan, diperbarui, dan dihapus melalui API.
+
+Penggunaan Fetch API memungkinkan komunikasi antara JavaScript dan server tanpa harus melakukan reload halaman.
+
+Dengan demikian, tujuan praktikum untuk memahami integrasi REST API, JSON, Fetch, dan AJAX telah berhasil diterapkan pada aplikasi.

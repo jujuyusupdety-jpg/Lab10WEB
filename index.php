@@ -29,6 +29,7 @@ $routes = [
     'artikel' => 'module/artikel/index.php',
     'artikel/tambah' => 'module/artikel/tambah.php',
     'artikel/ubah' => 'module/artikel/ubah.php',
+    'artikel/api-demo' => 'module/artikel/api-demo.php',
 
     // KATEGORI
     'kategori' => 'module/kategori/index.php',
