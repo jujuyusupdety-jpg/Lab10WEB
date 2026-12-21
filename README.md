@@ -1151,10 +1151,13 @@ Beberapa mekanisme keamanan yang diterapkan:
 
 ## 9.Dokumentasi
 
-![alt text](ss/prak12.1.png)
-![alt text](ss/prak12.2.png)
-![alt text](ss/prak12.3.png)
-![alt text](ss/prak12.4.png)
+![alt text](ss/prak13.1.png)
+![alt text](ss/prak13.2.png)
+![alt text](ss/prak13.3.png)
+![alt text](ss/13.4.png)
+![alt text](ss/prak13.5.png)
+![alt text](ss/13.6.png)
+![alt text](ss/prak13.7.png)
 
 ## 10. Pertanyaan Pemahaman dan Jawaban
 
@@ -1247,3 +1250,187 @@ Fitur GET, POST, PUT, dan DELETE telah berhasil diuji. Data artikel dapat diambi
 Penggunaan Fetch API memungkinkan komunikasi antara JavaScript dan server tanpa harus melakukan reload halaman.
 
 Dengan demikian, tujuan praktikum untuk memahami integrasi REST API, JSON, Fetch, dan AJAX telah berhasil diterapkan pada aplikasi.
+
+# Praktikum PHP OOP – Modul 13
+
+## Testing, Debugging, Evaluasi Performa, dan Usability
+
+### Identitas Mahasiswa
+
+- **Nama:** Deti Kurnia
+- **NIM:** 312510283
+- **Mata Kuliah:** Pemrograman Web
+- **Project:** Aplikasi Manajemen Artikel Berbasis PHP OOP
+
+---
+
+## 1. Deskripsi Project
+
+Project ini merupakan aplikasi web sederhana berbasis PHP dengan konsep Object-Oriented Programming (OOP). Aplikasi digunakan untuk mengelola data artikel melalui fitur autentikasi pengguna, dashboard, serta operasi CRUD (Create, Read, Update, Delete).
+
+Pada Modul 13, project dikembangkan dan diuji untuk memastikan fitur berjalan dengan baik, menemukan kesalahan program, serta mengevaluasi performa dan kemudahan penggunaan aplikasi.
+
+## 2. Teknologi yang Digunakan
+
+- PHP
+- MySQL
+- HTML
+- CSS
+- JavaScript
+- Fetch API
+- XAMPP
+- Visual Studio Code
+- Google Chrome DevTools dan Lighthouse
+
+## 3. Persiapan dan Instalasi
+
+1. Pastikan XAMPP sudah terinstal.
+2. Aktifkan Apache dan MySQL melalui XAMPP Control Panel.
+3. Letakkan folder project di dalam direktori `htdocs`.
+4. Buat database dengan nama `latihan_oop`.
+5. Sesuaikan konfigurasi database pada file yang tersedia di folder `class`.
+6. Buka browser dan akses:
+
+   `http://localhost/lab10_php_oop/`
+
+## 4. Fitur Aplikasi
+
+### A. Autentikasi
+
+- Login pengguna.
+- Validasi username dan password.
+- Pembatasan akses halaman untuk pengguna yang belum login.
+- Logout pengguna.
+
+### B. Manajemen Artikel
+
+- Menampilkan daftar artikel.
+- Menambahkan artikel.
+- Mengubah artikel.
+- Menghapus artikel.
+- Validasi input artikel.
+
+### C. API Artikel
+
+- Mengambil data artikel menggunakan GET.
+- Menambahkan data artikel menggunakan POST.
+- Mengubah data artikel menggunakan PUT.
+- Menghapus data artikel menggunakan DELETE.
+- Mengembalikan respons dalam format JSON.
+
+## 5. Struktur Folder Project
+
+```text
+lab10_php_oop/
+│
+├── api/
+│   ├── artikel.php
+│   └──
+│
+├── assets/
+│   └── js/
+│       └── artikel-api.js
+│
+├── class/
+│   ├── database.php
+│   └── Auth.php
+│
+├── module/
+│   ├── artikel/
+│   │   ├── index.php
+│   │   ├── tambah.php
+│   │   ├── ubah.php
+│   │   ├── hapus.php
+│   │   └── api-demo.php
+│   │
+│   ├── auth/
+│   └── dashboard/
+│
+├── template/
+├── config.php
+├── index.php
+└── README.md
+```
+
+_Catatan: Struktur di atas merupakan gambaran folder utama project._
+
+## 6. Hasil Pengujian Modul 13
+
+Pengujian dilakukan untuk memeriksa autentikasi, akses halaman, pengelolaan artikel, dan API.
+
+| Kode  | Skenario Pengujian                              | Hasil |
+| ----- | ----------------------------------------------- | ----- |
+| TC-01 | Login dengan akun valid                         | PASS  |
+| TC-02 | Login dengan password salah                     | PASS  |
+| TC-03 | Mengakses dashboard tanpa login                 | PASS  |
+| TC-04 | Logout dan mengakses kembali dengan tombol Back | PASS  |
+| TC-05 | Mengirim form artikel kosong                    | PASS  |
+| TC-06 | Menambahkan artikel baru                        | PASS  |
+| TC-07 | Mengubah artikel                                | PASS  |
+| TC-08 | Menghapus artikel                               | PASS  |
+| TC-09 | Mengambil data melalui API GET                  | PASS  |
+| TC-10 | Menguji validasi input API/form                 | PASS  |
+
+## 7. Debugging dan Perbaikan
+
+Selama proses pengujian ditemukan beberapa masalah yang kemudian diperbaiki.
+
+### Masalah 1: Artikel tidak tersimpan ke database
+
+**Penyebab:** Proses penambahan artikel sebelumnya hanya menampilkan pesan berhasil tanpa menjalankan proses penyimpanan ke database.
+
+**Perbaikan:** Menambahkan proses penyimpanan menggunakan method `insertArticle()` pada class Database.
+
+**Hasil:** Artikel berhasil disimpan dan ditampilkan pada halaman daftar artikel.
+
+### Masalah 2: Class Database tidak ditemukan
+
+**Penyebab:** File database.php belum dipanggil pada halaman artikel.
+
+**Perbaikan:** Menambahkan `require_once` dengan path yang sesuai pada file tambah.php dan index.php.
+
+**Hasil:** Class Database dapat digunakan dan halaman artikel berjalan kembali.
+
+## 8. Hasil Audit Performa
+
+Audit dilakukan menggunakan Lighthouse pada Google Chrome.
+
+| Halaman        | Performance | Accessibility | Best Practices | SEO |
+| -------------- | ----------: | ------------: | -------------: | --: |
+| Login          |         100 |            79 |            100 | 100 |
+| Daftar Artikel |         100 |            87 |            100 |  90 |
+
+Hasil menunjukkan bahwa kedua halaman memperoleh skor Performance 100. Masih terdapat peluang peningkatan pada Accessibility dan SEO.
+
+_Catatan: Nilai di atas merupakan hasil audit yang telah diperoleh. Perbandingan sebelum dan sesudah optimasi belum dicatat._
+
+## 9. Evaluasi Usability
+
+Evaluasi usability simulasi dilakukan menggunakan lima skenario tugas.
+
+| Skenario                   | Penilaian |
+| -------------------------- | --------: |
+| Memahami tampilan dan menu |         4 |
+| Menemukan daftar artikel   |         4 |
+| Menambahkan artikel        |         4 |
+| Mengedit artikel           |         5 |
+| Logout                     |         5 |
+
+**Rata-rata nilai: 4,4 dari 5.**
+
+Masukan yang diperoleh:
+
+- Navigasi mudah dipahami karena nama menu tertulis jelas.
+- Penambahan artikel terbantu oleh petunjuk yang tersedia.
+- Fitur edit dan logout dinilai sangat mudah digunakan.
+- Alternatif memasukkan kata sandi secara manual berguna apabila metode autentikasi lain tidak dapat digunakan.
+
+**Catatan:** Penilaian ini merupakan simulasi, bukan hasil pengujian dari tiga responden sungguhan. Evaluasi dengan minimal tiga responden tetap perlu dilakukan untuk memenuhi persyaratan praktikum.
+
+## 10. Kesimpulan
+
+Berdasarkan pengujian yang telah dilakukan, fitur autentikasi, pengelolaan artikel, dan API telah berhasil melewati sepuluh skenario pengujian yang dicatat.
+
+Proses debugging juga berhasil memperbaiki masalah penyimpanan artikel dan pemanggilan class Database. Hasil audit Lighthouse menunjukkan skor Performance 100 pada halaman login dan daftar artikel.
+
+Evaluasi usability simulasi memberikan rata-rata nilai 4,4 dari 5. Namun, pengujian langsung kepada minimal tiga responden masih diperlukan agar evaluasi usability memenuhi ketentuan praktikum.
